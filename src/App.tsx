@@ -118,7 +118,6 @@ function OrnateButton({
   );
 }
 
-// The invitation is a frontend prototype: submissions live only in this tab.
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [coverHidden, setCoverHidden] = useState(false);
