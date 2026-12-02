@@ -357,7 +357,7 @@ export default function App() {
               </div>
               <p className="form-status" role="status">
                 {confirmed
-                  ? "Konfirmasi ditampilkan dalam prototipe ini saja."
+                  ? "Terima kasih atas konfirmasi kehadiran Anda."
                   : ""}
               </p>
             </form>
@@ -391,7 +391,7 @@ export default function App() {
                 <button type="submit">Kirim Pesan</button>
               </div>
               <p className="form-status" role="status">
-                {sent ? "Pesan ditampilkan dalam prototipe ini saja." : ""}
+                {sent ? "Terima kasih atas pesan Anda." : ""}
               </p>
             </form>
           </div>
