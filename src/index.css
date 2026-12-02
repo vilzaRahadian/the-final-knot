@@ -1,0 +1,577 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --app-max-width: 430px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    background: #dcdad4;
+  }
+  body {
+    font-family:
+      "Suisse Intl",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    color: #000;
+    background: #dcdad4;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  button,
+  a,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+}
+
+.invitation {
+  position: relative;
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: #f3f2ef;
+  box-shadow: 0 0 40px rgb(0 0 0 / 12%);
+}
+.invitation:not(.is-unlocked) {
+  height: 100dvh;
+  overflow: hidden;
+}
+.invitation-content {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+.introduction {
+  position: relative;
+  height: max(740px, 100svh);
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* Fixed overlay layers terkunci di max-width mobile */
+.paper-texture-layer,
+.paper-frame,
+.paper-corners,
+.cover {
+  position: fixed;
+  inset: 0;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--app-max-width);
+}
+
+.paper-texture-layer {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: color-burn;
+}
+.paper-texture {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(max(100vh, 100dvh) + 4px);
+  height: calc(min(100vw, var(--app-max-width)) + 4px);
+  transform: translate(-50%, -50%) rotate(90deg);
+  background-position: center;
+  background-size: cover;
+}
+.paper-frame {
+  z-index: 3;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.paper-corners {
+  z-index: 4;
+  pointer-events: none;
+}
+.corner-clover {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  will-change: transform;
+}
+.corner-tl {
+  top: 14px;
+  left: 14px;
+}
+.corner-tr {
+  top: 14px;
+  right: 14px;
+}
+.corner-bl {
+  bottom: 14px;
+  left: 14px;
+}
+.corner-br {
+  bottom: 14px;
+  right: 14px;
+}
+
+.couple {
+  position: absolute;
+  top: 12.59%;
+  left: 24px;
+  right: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+.eyebrow {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 600;
+}
+.parents {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: normal;
+}
+.couple h1,
+.couple h2 {
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 600;
+}
+.couple h1 {
+  margin-top: 19px;
+  outline: none;
+}
+.couple-clover {
+  display: block;
+  margin: 43px auto 42px;
+}
+.couple-clover-sticky {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.groom-label {
+  margin-top: 20px;
+}
+.welcome {
+  position: absolute;
+  top: 60%;
+  left: 10%;
+  width: 80%;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 400;
+}
+.welcome p + p {
+  margin-top: 18px;
+}
+.scroll-button {
+  position: absolute;
+  bottom: 7.95%;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 48px;
+  z-index: 3;
+  transition: transform 0.2s;
+}
+.scroll-button:hover {
+  transform: translateY(4px);
+}
+.below-fold {
+  padding: 90px 10% 0;
+}
+.event-section {
+  text-align: center;
+  scroll-margin-top: 50px;
+}
+.reception-label {
+  margin: 0 0 24px;
+}
+.countdown {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 66px;
+}
+.countdown p {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: normal;
+}
+.countdown span {
+  font-size: 10px;
+  font-weight: 600;
+}
+.event-section h2 {
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 600;
+}
+.venue-name {
+  margin-top: 90px;
+}
+.ornate-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 321.318 / 57.9112;
+  margin: 32px auto 0;
+  isolation: isolate;
+}
+.ornate-button::before {
+  content: "";
+  position: absolute;
+  inset: 4px 5px;
+  background: #f0f0f0;
+  z-index: -1;
+  transition: background 0.2s;
+}
+.ornate-button:hover::before {
+  background: #e6e4dd;
+}
+.ornate-button > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ornate-button span {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.12px;
+  z-index: 1;
+}
+.address {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.forms-grid {
+  margin-top: 115px;
+}
+.forms-grid form {
+  min-width: 0;
+}
+.forms-grid label {
+  display: block;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.select-wrap {
+  position: relative;
+  margin-bottom: 34px;
+}
+.select-wrap img {
+  position: absolute;
+  right: 14px;
+  top: 21px;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+.forms-grid select,
+.forms-grid input,
+.forms-grid textarea {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0.5px dashed #000;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 12px 10px;
+}
+.forms-grid select {
+  appearance: none;
+  padding-right: 35px;
+  height: 50px;
+}
+.decorated-submit {
+  width: 100%;
+  aspect-ratio: 321.318 / 102.007;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 36px;
+}
+.decorated-submit > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.decorated-submit button {
+  position: relative;
+  width: 100%;
+  background: #000;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  height: 50px;
+  transition: background 0.2s;
+}
+.decorated-submit button:hover {
+  background: #303029;
+}
+.form-status {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+.message-form {
+  margin-top: 90px;
+}
+.message-field {
+  position: relative;
+  margin-top: 24px;
+}
+.forms-grid textarea {
+  height: 150px;
+  resize: vertical;
+  padding-bottom: 25px;
+}
+.forms-grid textarea::placeholder {
+  color: #b6b6b6;
+}
+.message-field span {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.message-form .decorated-submit {
+  margin-top: 36px;
+}
+.guest-messages {
+  display: grid;
+  gap: 6px;
+  margin-top: 50px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.guest-messages article {
+  border: 0.5px dashed #000;
+  padding: 10px;
+  font-size: 14px;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+.guest-messages h3 {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+footer {
+  padding: 90px 0;
+  font-size: 12px;
+  line-height: normal;
+  font-weight: 500;
+}
+footer p + p {
+  margin-top: 16px;
+}
+
+/* Sampul vellum & transisi buka undangan */
+.cover {
+  z-index: 10;
+  overflow: hidden;
+  color: #fff;
+}
+.cover.is-opening {
+  pointer-events: none;
+}
+.cover[hidden] {
+  display: none;
+}
+.cover-blur,
+.cover-fold,
+.cover-front,
+.cover-darken,
+.vellum {
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cover.is-opening .cover-blur,
+.cover.is-opening .cover-fold,
+.cover.is-opening .cover-front,
+.cover.is-opening .cover-darken,
+.cover.is-opening .vellum {
+  opacity: 0;
+}
+.cover-ui {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease-out;
+}
+.cover.is-opening .cover-ui {
+  opacity: 0;
+}
+.cover-blur {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 31%);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+}
+.cover-fold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9.36%;
+  background-size: 100% 100%;
+}
+.cover-fold-right {
+  right: 0.09%;
+}
+.cover-fold-left {
+  left: 0;
+  transform: scaleX(-1);
+}
+.cover-front {
+  position: absolute;
+  top: 6.69%;
+  bottom: 0.05%;
+  left: 0;
+  right: 0;
+  background-size: 100% 100%;
+}
+.cover-darken {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 25%);
+}
+.vellum {
+  position: absolute;
+  width: max(100%, 619px);
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: cover;
+  max-width: none;
+  opacity: 0.5;
+  pointer-events: none;
+  box-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+}
+.wordmark {
+  position: absolute;
+  top: 10.75%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cover-clover {
+  position: absolute;
+  top: 22.31%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.recipient,
+.sender {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.recipient {
+  top: 49.66%;
+}
+.sender {
+  top: 81.24%;
+}
+.recipient p,
+.sender p {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+}
+.recipient h2,
+.sender h2 {
+  margin-top: 9px;
+  font-size: 18px;
+  line-height: normal;
+  font-weight: 500;
+}
+.open-button {
+  position: absolute;
+  top: 62.01%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 216px;
+  height: 58px;
+  transition:
+    filter 0.2s,
+    background 0.2s;
+}
+.open-button:hover {
+  background: rgb(255 255 255 / 10%);
+  filter: drop-shadow(0 0 8px rgb(255 255 255 / 30%));
+}
+.open-button img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.open-button span {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.12px;
+}
