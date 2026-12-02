@@ -361,6 +361,11 @@ export default function App() {
                   : ""}
               </p>
             </form>
+            <p>
+              Demi lingkungan, dengan berat hati kami tidak menerima karangan
+              bunga.
+            </p>
+            <img src={assets.clover} alt="" width="12" height="12" />
             <form className="message-form" onSubmit={submitMessage}>
               <label htmlFor="guest-name">
                 Kirim Pesan untuk Calon Mempelai
@@ -408,12 +413,8 @@ export default function App() {
           </section>
           <footer>
             <p>
-              Demi lingkungan, dengan berat hati kami tidak menerima karangan
-              bunga.
-            </p>
-            <p>
-              Undangan digital ini dibuat untuk mengurangi sampah kertas dan
-              jejak karbon.
+              Undangan ini dibuat dengan format digital untuk mengurangi sampah
+              kertas dan jejak karbon.
             </p>
           </footer>
         </div>

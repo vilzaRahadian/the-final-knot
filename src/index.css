@@ -314,6 +314,15 @@
   font-weight: 600;
   margin-bottom: 18px;
 }
+.forms-grid p {
+  text-align: center;
+  margin-top: 18px;
+  margin-bottom: 36px;
+}
+.forms-grid img {
+  display: block;
+  margin: 0 auto;
+}
 .select-wrap {
   position: relative;
   margin-bottom: 34px;
@@ -378,7 +387,7 @@
   text-align: center;
 }
 .message-form {
-  margin-top: 90px;
+  margin-top: 72px;
 }
 .message-field {
   position: relative;
@@ -428,6 +437,7 @@ footer {
   font-size: 12px;
   line-height: normal;
   font-weight: 500;
+  text-align: center;
 }
 footer p + p {
   margin-top: 16px;
