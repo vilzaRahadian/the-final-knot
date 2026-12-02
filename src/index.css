@@ -407,10 +407,13 @@
   gap: 6px;
   margin-top: 50px;
   max-height: 500px;
+  padding: 2px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .guest-messages article {
-  border: 0.5px dashed #000;
+  box-sizing: border-box;
+  border: 1px dashed #000;
   padding: 10px;
   font-size: 14px;
   line-height: normal;
